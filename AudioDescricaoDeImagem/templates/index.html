@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audiodescrição de Imagem</title>
+</head>
+<body>
+    <h1>Sistema de Audiodescrição de Imagem com Python</h1>
+    <hr>
+    
+    <form method="POST" enctype="multipart/form-data">
+        <label for="file">Selecione uma Imagem:</label>
+        <input type="file" name="file" id="file" accept="image/*" required>
+        <button type="submit">Gerar Audiodescrição</button>
+    </form>
+    
+    {% if error %}
+        <p style="color: red;">**Erro:** {{ error }}</p>
+    {% endif %}
+
+    {% if description %}
+        <h2>Resultado:</h2>
+        
+        <h3>Descrição da Imagem:</h3>
+        <p>{{ description }}</p>
+        
+        {% if audio_filename %}
+            <h3>Áudio da Descrição:</h3>
+            <audio controls>
+                <source src="{{ url_for('serve_audio', filename=audio_filename) }}" type="audio/mp3">
+                Seu navegador não suporta o elemento de áudio.
+            </audio>
+        {% else %}
+            <p>O áudio não pôde ser gerado.</p>
+        {% endif %}
+
+    {% endif %}
+
+</body>
+</html>

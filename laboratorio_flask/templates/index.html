@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form action="{{ url_for('adicionar') }}" method="post" aria-describedby="descricao-form">
+  <p id="descricao-form">Crie uma nova tarefa. O título é obrigatório.</p>
+  <label for="titulo-tarefa">Nova tarefa:</label>
+  <input
+    type="text"
+    id="titulo-tarefa"
+    name="titulo"
+    required
+    aria-required="true"
+    placeholder="Ex: Estudar WCAG"
+  >
+  <button type="submit">Adicionar</button>
+</form>
+
+<hr aria-hidden="true">
+
+<section aria-labelledby="lista-tarefas-titulo">
+  <h2 id="lista-tarefas-titulo">Minhas tarefas</h2>
+
+  {% if tarefas %}
+    <ul class="tarefas" role="list">
+      {% for t in tarefas %}
+        <li>
+          <div>
+            <span {% if t.concluida %}class="tarefa-concluida"{% endif %}>
+              {{ t.titulo }}
+            </span>
+            <span class="sr-only">
+              {% if t.concluida %}(concluída){% else %}(pendente){% endif %}
+            </span>
+          </div>
+
+          <div class="actions">
+            <form action="{{ url_for('alternar', tarefa_id=t.id) }}" method="post">
+              <button type="submit" aria-label="Alternar conclusão da tarefa {{ t.titulo }}">
+                {% if t.concluida %}Marcar como pendente{% else %}Marcar como concluída{% endif %}
+              </button>
+            </form>
+            <form action="{{ url_for('deletar', tarefa_id=t.id) }}" method="post">
+              <button type="submit" aria-label="Excluir tarefa {{ t.titulo }}">Excluir</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Nenhuma tarefa cadastrada ainda.</p>
+  {% endif %}
+</section>
+
+{% endblock %}

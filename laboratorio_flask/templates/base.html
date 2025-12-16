@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Lista de Tarefas Acessível</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Importa o CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Link de acessibilidade para pular direto ao conteúdo -->
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <div class="container">
+    <header>
+      <h1>Lista de Tarefas Acessível</h1>
+      <p>Use TAB para navegar; todos os elementos têm foco visível.</p>
+    </header>
+
+    <!-- Mensagens de feedback (sucesso/erro) -->
+    <section aria-live="polite" aria-atomic="true">
+      {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </section>
+
+    <!-- Área principal -->
+    <main id="conteudo-principal">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+      <small>WCAG 2.2 • OWASP • LGPD • ISO/IEC 25010</small>
+    </footer>
+  </div>
+</body>
+</html>

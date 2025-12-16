@@ -1,0 +1,62 @@
+/* WCAG 2.2 AA: contraste e foco visível */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+  color: #333;
+  line-height: 1.5;
+}
+
+a.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #007bff;
+  color: #fff;
+  padding: 8px;
+  z-index: 100;
+}
+a.skip-link:focus {
+  top: 0;
+  outline: 3px solid #ffcc00;
+}
+
+button:focus,
+input[type="text"]:focus {
+  outline: 3px solid #0056b3;
+  outline-offset: 2px;
+}
+
+.tarefa-concluida {
+  text-decoration: line-through;
+  color: #777;
+}
+
+.container {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.flash {
+  padding: 10px 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.flash.success { background: #e6ffed; border: 1px solid #6ccf87; }
+.flash.error { background: #ffecec; border: 1px solid #e08a8a; }
+
+ul.tarefas {
+  list-style: none;
+  padding: 0;
+}
+ul.tarefas li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
